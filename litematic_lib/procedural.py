@@ -177,3 +177,28 @@ def boulder(build: Build, x: int, z: int, rng: random.Random, y: int = 0) -> Non
         if rng.random() < chance:
             build.set(x + dx, y + dy, z + dz,
                       B(rng.choice(["tuff", "mossy_cobblestone", "cobbled_deepslate"])))
+
+
+# Blocks added in 2026 drops (26.1 / 26.2 / 26.3). We only sprinkle them into
+# decorations, so the same scene still reads perfectly on older releases.
+MC26_DECOR = {
+    "flowers": ["red_shrub", "shelf_mushroom"],
+    "carpet": ["cyan_cushion", "pink_cushion", "yellow_cushion"],
+    "wool_slab": ["gray_wool_slab", "white_wool_slab"],
+}
+
+
+def spruce_26(build: Build, rng: random.Random, cells: list[tuple[int, int, int]],
+              *, use: str = "flowers", chance: float = 0.5) -> None:
+    """Replace some decorative cells with blocks introduced in Minecraft 26.x.
+
+    Call this *after* the scene is built. ``cells`` are (x, y, z) positions whose
+    current block is a flower / carpet / slab. Only positions that exist are touched.
+    """
+    options = MC26_DECOR.get(use, MC26_DECOR["flowers"])
+    for (x, y, z) in cells:
+        if rng.random() > chance:
+            continue
+        if build.get(x, y, z) is None:
+            continue
+        build.set(x, y, z, B(rng.choice(options)))

@@ -10,7 +10,7 @@ import random
 
 from . import blocks as _b
 from .blocks import B
-from .procedural import boulder, flower_bed, lantern_post
+from .procedural import MC26_DECOR, boulder, flower_bed, lantern_post
 from .voxel import Build
 
 SIZE = 54
@@ -197,6 +197,14 @@ def _courtyard(b: Build, rng: random.Random) -> None:
     # flower beds & boulders
     for (x, z) in ((CX - 11, CZ + 8), (CX + 10, CZ - 7), (CX + 9, CZ + 10)):
         flower_bed(b, x, z, rng, radius=2)
+
+    # 26.3 flavour: shelf mushrooms on the outcrop + red shrubs in the beds
+    for _ in range(10):
+        x = CX + rng.randint(-12, 12)
+        z = CX + rng.randint(-12, 12)
+        y = 2
+        if b.get(x, y, z) is None and b.get(x, y + 1, z) is None:
+            b.set(x, y, z, B(rng.choice(["shelf_mushroom", "red_shrub"])))
     for (x, z) in ((CX - 13, CZ - 10), (CX + 13, CZ + 3), (CX + 4, CZ - 14)):
         boulder(b, x, z, rng, y=1)
 

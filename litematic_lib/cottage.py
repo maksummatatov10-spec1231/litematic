@@ -11,7 +11,16 @@ import random
 
 from . import blocks as _b
 from .blocks import B
-from .procedural import bush, flower_bed, flower_cluster, grass_patch, lantern_post, pond, tree
+from .procedural import (
+    MC26_DECOR,
+    bush,
+    flower_bed,
+    flower_cluster,
+    grass_patch,
+    lantern_post,
+    pond,
+    tree,
+)
 from .voxel import Build
 
 SIZE = 76
@@ -57,6 +66,18 @@ def build_cottage(seed: int = 21) -> Build:
     _paths(b, rng)
     _flora(b, rng)
     return b
+
+
+def _sprinkle_26_plants(b: Build, rng: random.Random) -> None:
+    """Swap a few flowers for 26.3 red shrubs / shelf mushrooms."""
+    candidates = []
+    for (x, y, z), state in b.cells.items():
+        if _b.base_id(state) in ("poppy", "oxeye_daisy", "azure_bluet", "dandelion",
+                                 "lily_of_the_valley", "torchflower", "short_grass", "fern"):
+            candidates.append((x, y, z))
+    rng.shuffle(candidates)
+    for (x, y, z) in candidates[:14]:
+        b.set(x, y, z, B(rng.choice(MC26_DECOR["flowers"])))
 
 
 # ------------------------------------------------------------------ terrain
@@ -497,6 +518,9 @@ def _flora(b: Build, rng: random.Random) -> None:
         bush(b, x, 1, z, rng)
     for (x, z) in ((18, 20), (44, 18), (20, 32), (48, 24), (32, 14), (40, 42), (60, 46), (24, 56), (52, 36), (38, 52)):
         flower_bed(b, x, z, rng, radius=2)
+
+    # 26.3 flavour: a couple of red shrubs and shelf mushrooms in the beds
+    _sprinkle_26_plants(b, rng)
     for (x, z) in ((12, 26), (62, 46), (26, 12), (54, 64), (34, 64), (56, 8), (14, 52), (68, 24),
                    (50, 62), (20, 64), (58, 20), (6, 46)):
         grass_patch(b, x, 0, z, rng, radius=3, density=0.30)

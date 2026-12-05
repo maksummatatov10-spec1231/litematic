@@ -38,6 +38,8 @@ def build_payload(name: str, description: str, build: Build) -> dict:
             kind = 1
         elif bid in FLAT_BLOCKS:
             kind = 3
+        elif bid in ("red_shrub", "shelf_mushroom", "cyan_cushion", "pink_cushion", "yellow_cushion"):
+            kind = 3
         elif bid in _b.LIGHT_BLOCKS or bid == "shroomlight":
             kind = 4
         if bid.endswith("_slab") or bid.endswith("_stairs") or bid.endswith("_fence") \

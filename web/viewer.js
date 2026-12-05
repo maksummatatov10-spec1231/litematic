@@ -356,6 +356,7 @@
   const descEl = document.getElementById("desc");
   const statsEl = document.getElementById("stats");
   const dlEl = document.getElementById("download");
+  const dlLegacy = document.getElementById("download-legacy");
   const loader = document.getElementById("loader");
   const spinBtn = document.getElementById("spin");
   const bgBtn = document.getElementById("bg");
@@ -380,9 +381,13 @@
       <dt>Размер</dt><dd>${size.join(" × ")}</dd>
       <dt>Палитра</dt><dd>${s.palette_size} видов</dd>
       <dt>Источники света</dt><dd>${fmt(lights)}</dd>
-      <dt>Листва</dt><dd>${fmt(leaves)}</dd>`;
+      <dt>Листва</dt><dd>${fmt(leaves)}</dd>
+      <dt>Версия MC</dt><dd>${s.minecraft || "26.3"}</dd>`;
     dlEl.href = `structures/${s.file}`;
     dlEl.setAttribute("download", s.file);
+    const legacyFile = s.file.replace(".litematic", "-mc1.20.4.litematic");
+    dlLegacy.href = `structures/${legacyFile}`;
+    dlLegacy.setAttribute("download", legacyFile);
 
     loader.classList.remove("hide");
     requestAnimationFrame(() => {

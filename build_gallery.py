@@ -21,7 +21,9 @@ from litematic_lib.cottage import build_cottage              # noqa: E402
 from litematic_lib.moongarden import build_moongarden        # noqa: E402
 from litematic_lib.watchtower import build_watchtower        # noqa: E402
 from litematic_lib.render import montage, render_iso         # noqa: E402
-from litematic_lib.voxel import Build                        # noqa: E402
+from litematic_lib.voxel import (                            # noqa: E402
+    Build, MC_1_20_4, MC_1_21_1, MC_26_1, MC_26_2, MC_26_3,
+)
 from litematic_lib.webexport import export_web               # noqa: E402
 
 STRUCTURES = [
@@ -69,7 +71,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", action="append", help="structure id to build")
     ap.add_argument("--no-web", action="store_true")
+    ap.add_argument(
+        "--mc", default="26.3",
+        choices=["26.3", "26.2", "26.1", "1.21.1", "1.20.4"],
+        help="target Minecraft release written into the schematic metadata (default: 26.3)",
+    )
     args = ap.parse_args()
+
+    data_version = {
+        "26.3": MC_26_3, "26.2": MC_26_2, "26.1": MC_26_1,
+        "1.21.1": MC_1_21_1, "1.20.4": MC_1_20_4,
+    }[args.mc]
+    print(f"▸ target Minecraft {args.mc} (data version {data_version})")
 
     structures_dir = ROOT / "structures"
     preview_dir = ROOT / "preview"
@@ -85,7 +98,9 @@ def main() -> int:
         t0 = time.time()
         print(f"▸ {spec['id']}")
         build = spec["builder"]()
-        out = structures_dir / spec["file"]
+        build.mc_version = data_version
+        file_name = spec["file"] if args.mc == "26.3" else spec["file"].replace(".litematic", f"-mc{args.mc}.litematic")
+        out = structures_dir / file_name
         build.save(str(out), name=spec.get("title") or build.name, description=build.description)
         print(f"  · {len(build.cells):>7,} blocks → {out.name} ({out.stat().st_size / 1024:.0f} KB)")
 
@@ -105,7 +120,9 @@ def main() -> int:
         meta_rows.append({
             "id": spec["id"],
             "title": build.name,
-            "file": spec["file"],
+            "file": file_name,
+            "minecraft": args.mc,
+            "data_version": data_version,
             "blocks": len(build.cells),
             "palette": len(build.palette()),
             "size": build.bounds,
@@ -122,7 +139,7 @@ def main() -> int:
         print("▸ contact sheet → preview/all-structures.png")
 
     # web gallery
-    if not args.no_web:
+    if not args.no_web and len(selected) == len(STRUCTURES) and args.mc == "26.3":
         web_builds = []
         for sid, name, desc, build in builds:
             web_builds.append((sid, name, desc, build))

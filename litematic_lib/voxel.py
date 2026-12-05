@@ -14,6 +14,13 @@ from litemapy import BlockState, Region, Schematic
 
 from . import blocks as _b
 
+# --- Minecraft data versions -------------------------------------------------
+MC_1_20_4 = 3700   # older Litematica builds can read this; safe for 1.20.4+
+MC_1_21_1 = 3955
+MC_26_1 = 4790     # Tiny Takeover  (2026-03-24)
+MC_26_2 = 4903     # Chaos Cubed    (2026-06-16)
+MC_26_3 = 5023     # Wilderness Bound (2026-09-15)  ← current default
+
 
 class Build:
     def __init__(self, x1: int, y1: int, z1: int, x0: int = 0, y0: int = 0, z0: int = 0):
@@ -22,7 +29,9 @@ class Build:
         self.name = "Untitled"
         self.author = "Arena Agent"
         self.description = ""
-        self.mc_version = 3955  # Minecraft 1.21.1
+        # Minecraft 26.3 "Wilderness Bound" (data version 5023).
+        # Override with Build.mc_version if you need another release.
+        self.mc_version = MC_26_3
         self.regions: list[tuple[str, dict[tuple[int, int, int], BlockState], tuple[int, ...]]] = []
 
     # ----------------------------------------------------------------- construction

@@ -145,5 +145,11 @@ def _tree_and_beds(b: Build, rng: random.Random) -> None:
     for (x, z) in ((int(CX) - 12, int(CZ) + 12), (int(CX) + 14, int(CZ) + 10),
                    (int(CX) - 14, int(CZ) - 10)):
         flower_bed(b, x, z, rng, radius=2)
+
+    # 26.3 cushions around the shrine terrace — a nice sit-down spot
+    for (dx, dz, colour) in ((-3, 4, "cyan_cushion"), (4, 3, "pink_cushion"), (0, -5, "yellow_cushion")):
+        cx_, cz_ = int(CX) + dx, int(CZ) + dz
+        if b.get(cx_, 2, cz_) is None:
+            b.set(cx_, 2, cz_, B(colour))
     for (x, z) in ((int(CX) - 9, int(CZ) - 15), (int(CX) + 10, int(CZ) + 15)):
         lantern_post(b, x, 1, z)
