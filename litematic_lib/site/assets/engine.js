@@ -432,6 +432,15 @@ export function createEngine(canvas) {
     }
     player.pos[1] = ny;
 
+    // keep the player inside the schematic volume (plus a little headroom)
+    if (world) {
+      const pad = 6;
+      player.pos[0] = clamp(player.pos[0], -pad + 0.5, world.W + pad - 0.5);
+      player.pos[2] = clamp(player.pos[2], -pad + 0.5, world.D + pad - 0.5);
+      if (player.pos[1] > world.H + pad) { player.pos[1] = world.H + pad; player.vel[1] = 0; }
+      if (player.pos[1] < -pad) player.pos[1] = -pad;
+    }
+
     // safety: never fall out of the world
     if (player.pos[1] < -8) {
       const sx = Math.floor(world.W / 2), sz = Math.floor(world.D / 2);
