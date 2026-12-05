@@ -38,6 +38,25 @@
     "hero": "preview/twilight-watchtower-hero.png"
   },
   {
+    "id": "orbital-launch-complex",
+    "title": "Orbital Launch Complex",
+    "file": "orbital_launch_complex.litematic",
+    "minecraft": "26.3",
+    "data_version": 5023,
+    "blocks": 23436,
+    "palette": 34,
+    "size": [
+      0,
+      0,
+      0,
+      62,
+      68,
+      62
+    ],
+    "preview": "preview/orbital-launch-complex.png",
+    "hero": "preview/orbital-launch-complex-hero.png"
+  },
+  {
     "id": "moonlit-shrine-garden",
     "title": "Moonlit Shrine Garden",
     "file": "moonlit_shrine_garden.litematic",

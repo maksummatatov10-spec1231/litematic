@@ -69,6 +69,8 @@ def _is_full_cube(state) -> bool:
         return False
     if b.endswith("_door") or b.endswith("_trapdoor") or b in ("torch", "lantern", "soul_lantern"):
         return False
+    if b in ("redstone_wire", "repeater", "comparator", "lever", "stone_button"):
+        return False
     return True
 
 
@@ -133,6 +135,23 @@ def _subboxes(state) -> list[tuple[float, float, float, float, float, float]]:
         xx = 0.0 if facing == "west" else 0.88
         return [(xx, y0, 0.0, xx + 0.12, y1, 1.0)]
 
+
+    if b == "redstone_wire":
+        return [(0.02, 0.0, 0.02, 0.98, 0.06, 0.98)]
+    if b in ("repeater", "comparator"):
+        return [(0.0, 0.0, 0.0, 1.0, 0.14, 1.0)]
+    if b == "redstone_lamp":
+        return [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0)]
+    if b == "piston":
+        return [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.1, 0.15, 1.0, 0.9, 0.85, 1.15)]
+    if b == "sticky_piston":
+        return [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.1, 0.15, 1.0, 0.9, 0.85, 1.15)]
+    if b == "lever":
+        return [(0.35, 0.0, 0.35, 0.65, 0.2, 0.65), (0.42, 0.2, 0.42, 0.58, 0.85, 0.58)]
+    if b == "note_block":
+        return [(0.0, 0.0, 0.0, 1.0, 1.0, 1.0)]
+    if b in ("stone_button",):
+        return [(0.35, 0.3, 0.0, 0.65, 0.7, 0.12)]
 
     if b in ("lantern", "soul_lantern"):
         hanging = props.get("hanging") == "true"

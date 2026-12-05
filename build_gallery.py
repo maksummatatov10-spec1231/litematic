@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 from litematic_lib.cottage import build_cottage              # noqa: E402
 from litematic_lib.moongarden import build_moongarden        # noqa: E402
 from litematic_lib.watchtower import build_watchtower        # noqa: E402
+from litematic_lib.rocket import build_rocket                # noqa: E402
 from litematic_lib.render import montage, render_iso         # noqa: E402
 from litematic_lib.voxel import (                            # noqa: E402
     Build, MC_1_20_4, MC_1_21_1, MC_26_1, MC_26_2, MC_26_3,
@@ -44,6 +45,15 @@ STRUCTURES = [
         "scale": 16,
         "hero_scale": 30,
         "crop": (6, 6, 48, 48),
+    },
+    {
+        "id": "orbital-launch-complex",
+        "file": "orbital_launch_complex.litematic",
+        "builder": build_rocket,
+        "background": "moonlit",
+        "scale": 13,
+        "hero_scale": 24,
+        "crop": (8, 4, 54, 54),
     },
     {
         "id": "moonlit-shrine-garden",
