@@ -1,0 +1,135 @@
+[
+  {
+    "id": "regional-airport",
+    "title": "Regional Airport",
+    "file": "regional_airport.litematic",
+    "minecraft": "26.3",
+    "data_version": 5023,
+    "blocks": 20357,
+    "palette": 26,
+    "size": [
+      0,
+      0,
+      0,
+      88,
+      44,
+      88
+    ],
+    "preview": "preview/regional-airport.png",
+    "hero": "preview/regional-airport-hero.png"
+  },
+  {
+    "id": "police-station",
+    "title": "Police Station",
+    "file": "police_station.litematic",
+    "minecraft": "26.3",
+    "data_version": 5023,
+    "blocks": 19388,
+    "palette": 39,
+    "size": [
+      0,
+      0,
+      0,
+      84,
+      32,
+      84
+    ],
+    "preview": "preview/police-station.png",
+    "hero": "preview/police-station-hero.png"
+  },
+  {
+    "id": "cottage-in-a-valley",
+    "title": "Cottage in a Valley",
+    "file": "cottage_in_a_valley.litematic",
+    "minecraft": "26.3",
+    "data_version": 5023,
+    "blocks": 32093,
+    "palette": 61,
+    "size": [
+      0,
+      0,
+      0,
+      76,
+      26,
+      76
+    ],
+    "preview": "preview/cottage-in-a-valley.png",
+    "hero": "preview/cottage-in-a-valley-hero.png"
+  },
+  {
+    "id": "twilight-watchtower",
+    "title": "Twilight Watchtower",
+    "file": "twilight_watchtower.litematic",
+    "minecraft": "26.3",
+    "data_version": 5023,
+    "blocks": 16440,
+    "palette": 32,
+    "size": [
+      0,
+      0,
+      0,
+      54,
+      32,
+      54
+    ],
+    "preview": "preview/twilight-watchtower.png",
+    "hero": "preview/twilight-watchtower-hero.png"
+  },
+  {
+    "id": "piston-door",
+    "title": "Mechanical 2x2 Piston Door",
+    "file": "mechanical_2x2_piston_door.litematic",
+    "minecraft": "26.3",
+    "data_version": 5023,
+    "blocks": 1502,
+    "palette": 17,
+    "size": [
+      0,
+      0,
+      0,
+      30,
+      22,
+      30
+    ],
+    "preview": "preview/piston-door.png",
+    "hero": "preview/piston-door-hero.png"
+  },
+  {
+    "id": "orbital-launch-complex",
+    "title": "Orbital Launch Complex",
+    "file": "orbital_launch_complex.litematic",
+    "minecraft": "26.3",
+    "data_version": 5023,
+    "blocks": 23436,
+    "palette": 34,
+    "size": [
+      0,
+      0,
+      0,
+      62,
+      68,
+      62
+    ],
+    "preview": "preview/orbital-launch-complex.png",
+    "hero": "preview/orbital-launch-complex-hero.png"
+  },
+  {
+    "id": "moonlit-shrine-garden",
+    "title": "Moonlit Shrine Garden",
+    "file": "moonlit_shrine_garden.litematic",
+    "minecraft": "26.3",
+    "data_version": 5023,
+    "blocks": 4695,
+    "palette": 30,
+    "size": [
+      0,
+      0,
+      0,
+      46,
+      22,
+      46
+    ],
+    "preview": "preview/moonlit-shrine-garden.png",
+    "hero": "preview/moonlit-shrine-garden-hero.png"
+  }
+]
