@@ -21,6 +21,9 @@ from litematic_lib.cottage import build_cottage              # noqa: E402
 from litematic_lib.moongarden import build_moongarden        # noqa: E402
 from litematic_lib.watchtower import build_watchtower        # noqa: E402
 from litematic_lib.rocket import build_rocket                # noqa: E402
+from litematic_lib.door2x2 import build_door                 # noqa: E402
+from litematic_lib.airport import build_airport              # noqa: E402
+from litematic_lib.police import build_police                # noqa: E402
 from litematic_lib.render import montage, render_iso         # noqa: E402
 from litematic_lib.voxel import (                            # noqa: E402
     Build, MC_1_20_4, MC_1_21_1, MC_26_1, MC_26_2, MC_26_3,
@@ -28,6 +31,24 @@ from litematic_lib.voxel import (                            # noqa: E402
 from litematic_lib.webexport import export_web               # noqa: E402
 
 STRUCTURES = [
+    {
+        "id": "regional-airport",
+        "file": "regional_airport.litematic",
+        "builder": build_airport,
+        "background": "dusk",
+        "scale": 16,
+        "hero_scale": 30,
+        "crop": None,
+    },
+    {
+        "id": "police-station",
+        "file": "police_station.litematic",
+        "builder": build_police,
+        "background": "dusk",
+        "scale": 17,
+        "hero_scale": 30,
+        "crop": None,
+    },
     {
         "id": "cottage-in-a-valley",
         "file": "cottage_in_a_valley.litematic",
@@ -45,6 +66,15 @@ STRUCTURES = [
         "scale": 16,
         "hero_scale": 30,
         "crop": (6, 6, 48, 48),
+    },
+    {
+        "id": "piston-door",
+        "file": "mechanical_2x2_piston_door.litematic",
+        "builder": build_door,
+        "background": "paper",
+        "scale": 30,
+        "hero_scale": 46,
+        "crop": None,
     },
     {
         "id": "orbital-launch-complex",
@@ -67,7 +97,9 @@ STRUCTURES = [
 ]
 
 
-def crop_build(build: Build, box) -> Build:
+def crop_build(build: Build, box) -> Build | None:
+    if box is None:
+        return build
     x0, z0, x1, z1 = box
     sub = Build(x1 - x0 + 4, 40, z1 - z0 + 4)
     sub.cells = {

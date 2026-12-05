@@ -102,6 +102,12 @@ def export_web(structures: list[tuple[str, str, str, Build]], out_dir: str, titl
     for sid, name, desc, build in structures:
         data = build_payload(name, desc, build)
         data["id"] = sid
+        data["blocks"] = len(build.cells)
+        data["minecraft"] = {3700: "1.20.4", 3955: "1.21.1", 4790: "26.1",
+                             4903: "26.2", 5023: "26.3"}.get(int(build.mc_version), str(build.mc_version))
+        data["data_version"] = int(build.mc_version)
+        data["file"] = sid.replace("-", "_") + ".litematic"
+        data["file_legacy"] = data["file"].replace(".litematic", "-mc1.20.4.litematic")
         payload.append(data)
     (out / "structures.json").write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     (out / "gallery-title.txt").write_text(title, encoding="utf-8")

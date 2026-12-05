@@ -96,7 +96,16 @@ class Build:
             yield x, y, z, state
 
     # ----------------------------------------------------------------- export
-    def save(self, path: str, name: str | None = None, description: str | None = None) -> None:
+    def save(self, path: str, name: str | None = None, description: str | None = None,
+             drop_to_zero: bool = True) -> None:
+        """Write the build to a .litematic file.
+
+        ``drop_to_zero`` shifts every cell so the lowest Y becomes 0.  Litematica
+        places a schematic with its corner at the placement origin, so a build that
+        reaches below Y=0 would end up buried in the ground / under the player and
+        the paste appears to do nothing.  Keeping everything at Y >= 0 makes the
+        file behave the same in-game as it looks in the preview.
+        """
         by_layer: dict[str, dict[tuple[int, int, int], BlockState]] = {}
         by_layer.setdefault("main", {}).update(self.cells)
         for label, cells, _ in self.regions:
@@ -109,20 +118,24 @@ class Build:
             mc_version=self.mc_version,
         )
         for label, cells in by_layer.items():
-            reg = self._region(cells)
+            reg = self._region(cells, drop_to_zero=drop_to_zero)
             sch.regions[label] = reg
         sch.save(path)
 
-    def _region(self, cells: dict[tuple[int, int, int], BlockState]) -> Region:
+    def _region(self, cells: dict[tuple[int, int, int], BlockState],
+                drop_to_zero: bool = True) -> Region:
         xs = [p[0] for p in cells]
         ys = [p[1] for p in cells]
         zs = [p[2] for p in cells]
         x0, x1 = min(xs), max(xs)
         y0, y1 = min(ys), max(ys)
         z0, z1 = min(zs), max(zs)
-        reg = Region(x0 + 1, y0, z0 + 1, x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1)
+        # Position is the schematic's corner. Litematica pastes relative to it, so a
+        # negative origin means part of the build goes below the placement point.
+        origin_y = 0 if drop_to_zero else y0
+        reg = Region(0, origin_y, 0, x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1)
         for (x, y, z), state in cells.items():
-            reg[x - x0, y - y0, z - z0] = state
+            reg[x - x0, y - y0 + origin_y, z - z0] = state
         return reg
 
     # ----------------------------------------------------------------- magic helpers

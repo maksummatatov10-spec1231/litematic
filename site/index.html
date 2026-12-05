@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LiteMatic Gallery — мега красивые структуры</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ─────────────────────────────  top bar  ───────────────────────────── -->
+<header class="topbar">
+  <a class="brand" href="#/" title="Все постройки">
+    <span class="logo">◈</span>
+    <span class="brand-txt"><b>LiteMatic</b><i>галерея структур Minecraft</i></span>
+  </a>
+  <nav class="modes">
+    <button id="modeOrbit" class="seg on" title="Обзор (мышь)">🖱 Обзор</button>
+    <button id="modeWalk" class="seg" title="От первого лица (WASD)">🚶 Игрок</button>
+  </nav>
+  <div class="top-actions">
+    <button id="btnHelp" class="ghost" title="Управление">? </button>
+    <a id="btnDownload" class="cta" download>⬇ Скачать .litematic</a>
+  </div>
+</header>
+
+<!-- ─────────────────────────────  sidebar  ───────────────────────────── -->
+<aside class="panel" id="panel">
+  <button class="panel-toggle" id="panelToggle" title="Свернуть">⟨</button>
+  <div class="panel-inner">
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Поиск постройки…" autocomplete="off">
+    </div>
+    <nav id="list" class="list"></nav>
+    <div class="card">
+      <h2 id="title">Загрузка…</h2>
+      <p id="desc" class="desc"></p>
+      <dl id="stats" class="stats"></dl>
+      <div class="row">
+        <a id="dlMain" class="btn" download>⬇ 26.3</a>
+        <a id="dlLegacy" class="btn sub" download>⬇ 1.20.4</a>
+      </div>
+      <div class="row">
+        <button id="btnSpin" class="btn sub">⟳ Авто-вращение</button>
+        <button id="btnSky" class="btn sub">◐ Фон</button>
+      </div>
+      <label class="cut">
+        <span>✂ Срез (смотреть внутрь) <b id="cutVal">выкл</b></span>
+        <input id="cut" type="range" min="0" max="100" value="100">
+      </label>
+      <p class="tiny">В игре: Litematica → Load Schematic → Placement.</p>
+    </div>
+  </div>
+</aside>
+
+<!-- ─────────────────────────────  walk HUD  ───────────────────────────── -->
+<div class="crosshair" id="crosshair"></div>
+<div class="hud" id="hud">
+  <div class="hud-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> идти ·
+    <kbd>Space</kbd> прыжок · <kbd>Shift</kbd> бег · <kbd>F</kbd> полёт ·
+    <kbd>Мышь</kbd> обзор · <kbd>Esc</kbd> выход</div>
+  <div class="hud-state" id="hudState"></div>
+</div>
+
+<!-- ─────────────────────────────  minimap  ───────────────────────────── -->
+<canvas id="minimap" width="190" height="190" title="Мини-карта (верхний слой)"></canvas>
+
+<!-- ─────────────────────────────  help modal  ───────────────────────────── -->
+<dialog id="help">
+  <form method="dialog">
+    <h3>Управление</h3>
+    <div class="help-grid">
+      <section>
+        <h4>🖱 Обзор</h4>
+        <p>ЛКМ — вращать<br>ПКМ — панорама<br>Колесо — зум<br><kbd>R</kbd> — вернуть камеру</p>
+      </section>
+      <section>
+        <h4>🚶 От первого лица</h4>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — ходьба<br>
+           <kbd>Space</kbd> — прыжок<br>
+           <kbd>Shift</kbd> — бег<br>
+           <kbd>F</kbd> — полёт (Space вверх, Shift вниз)<br>
+           <kbd>Esc</kbd> — обратно в обзор</p>
+      </section>
+      <section>
+        <h4>💡 Подсказки</h4>
+        <p>Клик по постройке слева — загрузка.<br>
+           Мышью в режиме игрока управляет браузер —<br>
+           если появился курсор, кликни по сцене.</p>
+      </section>
+    </div>
+    <button class="btn" value="close">Понятно</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<div class="loader" id="loader"><div class="spinner"></div><span id="loaderTxt">загрузка…</span></div>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
