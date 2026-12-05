@@ -1,0 +1,36 @@
+[
+  {
+    "id": "cottage-in-a-valley",
+    "title": "Cottage in a Valley",
+    "file": "cottage_in_a_valley.litematic",
+    "blocks": 32077,
+    "palette": 59,
+    "size": [
+      0,
+      0,
+      0,
+      76,
+      26,
+      76
+    ],
+    "preview": "preview/cottage-in-a-valley.png",
+    "hero": "preview/cottage-in-a-valley-hero.png"
+  },
+  {
+    "id": "moonlit-shrine-garden",
+    "title": "Moonlit Shrine Garden",
+    "file": "moonlit_shrine_garden.litematic",
+    "blocks": 4695,
+    "palette": 30,
+    "size": [
+      0,
+      0,
+      0,
+      46,
+      22,
+      46
+    ],
+    "preview": "preview/moonlit-shrine-garden.png",
+    "hero": "preview/moonlit-shrine-garden-hero.png"
+  }
+]

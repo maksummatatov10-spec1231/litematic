@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiteMatic · Мега красивые структуры</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">◈</span>
+    <div>
+      <h1>LiteMatic</h1>
+      <p>мега красивые структуры для Minecraft</p>
+    </div>
+  </div>
+  <div class="hint">ЛКМ — вращать · колесо — зум · ПКМ — панорама · <b>R</b> — сброс</div>
+</header>
+
+<aside class="panel">
+  <nav id="list"></nav>
+  <div class="card" id="info">
+    <h2 id="title">Загрузка…</h2>
+    <p id="desc"></p>
+    <dl id="stats"></dl>
+    <div class="actions">
+      <a id="download" class="btn" download>⬇ .litematic</a>
+      <button id="spin" class="btn ghost">⟳ авто-вращение</button>
+      <button id="bg" class="btn ghost">◐ фон</button>
+    </div>
+    <p class="tiny">Вставь схему в игру: Litematica → Load Schematic → Placement.</p>
+  </div>
+</aside>
+
+<div class="loader" id="loader"><div class="spinner"></div><span>собираю воксели…</span></div>
+<script src="viewer.js"></script>
+</body>
+</html>
