@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from litematic_lib.cottage import build_cottage              # noqa: E402
 from litematic_lib.moongarden import build_moongarden        # noqa: E402
+from litematic_lib.watchtower import build_watchtower        # noqa: E402
 from litematic_lib.render import montage, render_iso         # noqa: E402
 from litematic_lib.voxel import Build                        # noqa: E402
 from litematic_lib.webexport import export_web               # noqa: E402
@@ -32,6 +33,15 @@ STRUCTURES = [
         "scale": 13,
         "hero_scale": 27,
         "crop": (10, 16, 60, 64),
+    },
+    {
+        "id": "twilight-watchtower",
+        "file": "twilight_watchtower.litematic",
+        "builder": build_watchtower,
+        "background": "dusk",
+        "scale": 16,
+        "hero_scale": 30,
+        "crop": (6, 6, 48, 48),
     },
     {
         "id": "moonlit-shrine-garden",

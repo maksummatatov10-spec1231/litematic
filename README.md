@@ -9,16 +9,16 @@
 | Структура | Размер | Блоков | Файл |
 | --- | --- | --- | --- |
 | 🏡 **Cottage in a Valley** — тёмный дуб + deepslate, светящиеся окна, крыльцо, дымоход, сад, пруд, колодец, тропинка | 76 × 32 × 76 | 32 077 | [`structures/cottage_in_a_valley.litematic`](structures/cottage_in_a_valley.litematic) |
+| 🗼 **Twilight Watchtower** — трёхэтажная башня из deepslate с винтовой лестницей, арками-окнами, шпилем с маяком и двором с баннерами | 54 × 32 × 54 | 16 438 | [`structures/twilight_watchtower.litematic`](structures/twilight_watchtower.litematic) |
 | 🌸 **Moonlit Shrine Garden** — парящий каменный остров, кварцевые террасы, ворота-тории, обелиски с фонарями, цветущая сакура | 39 × 21 × 39 | 4 695 | [`structures/moonlit_shrine_garden.litematic`](structures/moonlit_shrine_garden.litematic) |
 
 ![Все структуры](preview/all-structures.png)
 
 ## Превью
 
-| Cottage in a Valley | Moonlit Shrine Garden |
-| --- | --- |
-| ![](preview/cottage-in-a-valley.png) | ![](preview/moonlit-shrine-garden.png) |
-| ![](preview/cottage-in-a-valley-hero.png) | ![](preview/moonlit-shrine-garden-hero.png) |
+| Cottage in a Valley | Twilight Watchtower | Moonlit Shrine Garden |
+| --- | --- | --- |
+| ![](preview/cottage-in-a-valley.png) | ![](preview/twilight-watchtower.png) | ![](preview/moonlit-shrine-garden.png) |
 
 ## 3D-галерея
 
@@ -60,6 +60,7 @@ litematic_lib/
   blocks.py       # палитра цветов и базовая логика идентификаторов
   procedural.py   # деревья, клумбы, пруды, дорожки, фонарные столбы
   cottage.py      # сцена «Cottage in a Valley»
+  watchtower.py   # сцена «Twilight Watchtower»
   moongarden.py   # сцена «Moonlit Shrine Garden»
   render.py       # изометрический рендер (плиты, ступени, окна, свет, фон, тени)
   webexport.py    # экспорт сцен в JSON для вьювера

@@ -17,6 +17,23 @@
     "hero": "preview/cottage-in-a-valley-hero.png"
   },
   {
+    "id": "twilight-watchtower",
+    "title": "Twilight Watchtower",
+    "file": "twilight_watchtower.litematic",
+    "blocks": 16438,
+    "palette": 29,
+    "size": [
+      0,
+      0,
+      0,
+      54,
+      32,
+      54
+    ],
+    "preview": "preview/twilight-watchtower.png",
+    "hero": "preview/twilight-watchtower-hero.png"
+  },
+  {
     "id": "moonlit-shrine-garden",
     "title": "Moonlit Shrine Garden",
     "file": "moonlit_shrine_garden.litematic",
