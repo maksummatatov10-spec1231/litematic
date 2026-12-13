@@ -40,6 +40,7 @@ cd web && python3 -m http.server 8090
 
 | Постройка | Размер | Блоков | Файл |
 | --- | --- | --- | --- |
+| 🎢 **Mega Coaster Park** — настоящие американские горки: лифт 48 блоков на энергорельсах, спуск 38, петля, спираль, станция с редстоуном и вагонетка | 155×43×133 | 59 512 | `mega_coaster.litematic` |
 | 🛫 **Regional Airport** — терминал, 2 лайнера, ВПП с подсветкой, вышка, парковка | 112×34×91 | 20 357 | `regional_airport.litematic` |
 | 🚓 **Police Station** — 2 этажа, камеры, гараж, крышная вывеска POLICE | 84×25×84 | 19 388 | `police_station.litematic` |
 | 🏡 **Cottage in a Valley** — дом с садом, прудом и колодцем | 76×32×76 | 32 093 | `cottage_in_a_valley.litematic` |

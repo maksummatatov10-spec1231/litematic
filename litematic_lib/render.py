@@ -61,6 +61,10 @@ def _is_full_cube(state) -> bool:
     if state is None:
         return False
     b = _bid(state)
+    if b.endswith("_rail") or b in ("rail", "powered_rail", "detector_rail", "activator_rail"):
+        return False
+    if b in ("rail", "minecart", "light_gray_concrete"):
+        return False
     if b in FLAT_BLOCKS or b in _b.TRANSLUCENT_BLOCKS or b == "glass_pane":
         return False
     if b.endswith("_slab") or b.endswith("_stairs") or b.endswith("_fence") or b.endswith("_wall"):
@@ -79,6 +83,33 @@ def _subboxes(state) -> list[tuple[float, float, float, float, float, float]]:
     """Return a list of unit-cube sub-boxes (x0,y0,z0,x1,y1,z1) to draw for this state."""
     b = _bid(state)
     props = dict(state.properties())
+
+    if b.endswith("_rail") or b in ("rail", "powered_rail", "detector_rail", "activator_rail"):
+        shape = props.get("shape", "north_south")
+        along_x = shape.startswith("east_west")
+        # sleepers (thin) + two metal rails
+        if along_x:
+            return [
+                (0.0, 0.03, 0.10, 1.0, 0.13, 0.30),   # sleeper 1
+                (0.0, 0.03, 0.70, 1.0, 0.13, 0.90),   # sleeper 2
+                (0.0, 0.13, 0.13, 1.0, 0.18, 0.27),   # rail A
+                (0.0, 0.13, 0.73, 1.0, 0.18, 0.87),   # rail B
+            ]
+        if shape.startswith("ascending"):
+            # ramp: put the whole rail assembly a touch higher toward the rise
+            y0, y1 = (0.18, 0.62) if shape.endswith("_east") or shape.endswith("_north") else (0.0, 0.44)
+            return [
+                (0.10, y0 + 0.03, 0.0, 0.30, y0 + 0.13, 1.0),
+                (0.70, y0 + 0.03, 0.0, 0.90, y0 + 0.13, 1.0),
+                (0.13, y0 + 0.13, 0.0, 0.27, y0 + 0.18, 1.0),
+                (0.73, y0 + 0.13, 0.0, 0.87, y0 + 0.18, 1.0),
+            ]
+        return [
+            (0.10, 0.03, 0.0, 0.30, 0.13, 1.0),
+            (0.70, 0.03, 0.0, 0.90, 0.13, 1.0),
+            (0.13, 0.13, 0.0, 0.27, 0.18, 1.0),
+            (0.73, 0.13, 0.0, 0.87, 0.18, 1.0),
+        ]
 
     if b.endswith("_slab"):
         t = props.get("type", "bottom")

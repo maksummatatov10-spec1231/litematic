@@ -116,6 +116,7 @@ COLORS: dict[str, str] = {
     "moss_block": "#5f7d3c",
     "grass_block": "#6d9c47",
     "dirt": "#6d5840",
+    "dirt_path": "#8a6f4a",
     "coarse_dirt": "#6a5942",
     "podzol": "#7b5430",
     "rooted_dirt": "#8a6b4d",
@@ -140,6 +141,13 @@ COLORS: dict[str, str] = {
     "stone_button": "#7d7f83",
     "note_block": "#5c4028",
     "tripwire_hook": "#8b8b8b",
+
+    # rails & minecarts
+    "rail": "#8a8072",
+    "powered_rail": "#b98d3c",
+    "detector_rail": "#8a8072",
+    "activator_rail": "#8a8072",
+    "minecart": "#6a6a72",
 
     # industrial / concrete set
     "white_concrete": "#d5d9dc",

@@ -33,6 +33,8 @@ class Build:
         # Override with Build.mc_version if you need another release.
         self.mc_version = MC_26_3
         self.regions: list[tuple[str, dict[tuple[int, int, int], BlockState], tuple[int, ...]]] = []
+        # entities (minecarts, armour stands, …) as (entity_id, x, y, z, yaw)
+        self.entities: list[tuple[str, float, float, float, float]] = []
 
     # ----------------------------------------------------------------- construction
     def set(self, x: int, y: int, z: int, state: BlockState | None) -> None:
@@ -117,13 +119,34 @@ class Build:
             description=description or self.description,
             mc_version=self.mc_version,
         )
+        main_shift = (0, 0, 0)
         for label, cells in by_layer.items():
-            reg = self._region(cells, drop_to_zero=drop_to_zero)
+            reg, shift = self._region(cells, drop_to_zero=drop_to_zero, with_shift=True)
             sch.regions[label] = reg
+            if label == "main":
+                main_shift = shift
+        # attach entities to the main region, shifted the same way as the blocks
+        if self.entities:
+            from litemapy import Entity
+            sx, sy, sz = main_shift
+            reg = sch.regions["main"]
+            for eid, ex, ey, ez, yaw in self.entities:
+                ent = Entity(eid)
+                ent.position = (ex + sx, ey + sy, ez + sz)
+                ent.rotation = (yaw, 0.0)
+                ent.motion = (0.0, 0.0, 0.0)
+                reg.entities.append(ent)
         sch.save(path)
 
+    def add_entity(self, entity_id: str, x: float, y: float, z: float, yaw: float = 0.0) -> None:
+        """Queue an entity (e.g. ``minecraft:minecart``) at a local position."""
+        if ":" not in entity_id:
+            entity_id = "minecraft:" + entity_id
+        self.entities.append((entity_id, x, y, z, yaw))
+
     def _region(self, cells: dict[tuple[int, int, int], BlockState],
-                drop_to_zero: bool = True) -> Region:
+                drop_to_zero: bool = True,
+                with_shift: bool = False):
         xs = [p[0] for p in cells]
         ys = [p[1] for p in cells]
         zs = [p[2] for p in cells]
@@ -136,6 +159,9 @@ class Build:
         reg = Region(0, origin_y, 0, x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1)
         for (x, y, z), state in cells.items():
             reg[x - x0, y - y0 + origin_y, z - z0] = state
+        if with_shift:
+            # local -> region: subtract the corner, then the same drop applied to blocks
+            return reg, (-x0, -y0 + origin_y, -z0)
         return reg
 
     # ----------------------------------------------------------------- magic helpers

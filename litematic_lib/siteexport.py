@@ -46,10 +46,20 @@ def _shape_of(bid: str, props: dict) -> tuple[int, int]:
         shape = 6
     elif bid in ("lantern", "torch"):
         shape = 7
+    elif bid.endswith("_rail") or bid == "rail":
+        # shape 8 = the engine's dedicated rail: sleepers + two steel strips.
+        # The axis comes from the block state; when it is absent the rail is
+        # running north-south, which is vanilla's default orientation.
+        shape = 8
+        sh = props.get("shape", "north_south")
+        meta = 1 if ("north_south" in sh or "ascending_north" in sh
+                     or "ascending_south" in sh or sh.startswith("north")) else 0
     return shape, meta
 
 
 def _kind_of(bid: str) -> int:
+    if bid.endswith("_rail") or bid == "rail":
+        return 0          # rails draw through the dedicated shape-8 branch
     if bid == "glass_pane":
         return 5
     if bid in _b.LEAVES:
@@ -79,19 +89,23 @@ def build_payload(name: str, description: str, build: Build) -> dict:
     H = max(ys) - oy + 1
     D = max(zs) - oz + 1
 
-    # grid of palette indices
+    # grid of palette indices.  The palette key includes the shape/meta pair for
+    # rails and stairs, otherwise one entry would erase the other orientation.
     grid: dict[tuple[int, int, int], int] = {}
     for (x, y, z), state in build.cells.items():
         bid = _b.base_id(state)
-        if bid not in palette:
-            palette[bid] = len(colors)
+        props_dict = dict(state.properties())
+        shape, meta = _shape_of(bid, props_dict)
+        # rails need the *block state* in the key: plain rails carry no shape
+        # property, so two perpendicular rails would otherwise share an entry
+        state_key = props_dict.get("shape", "") if shape == 8 else ""
+        key = f"{bid}|{shape}|{meta}|{state_key}" if shape in (3, 6, 7, 8) else bid
+        if key not in palette:
+            palette[key] = len(colors)
             colors.append(list(_b.color_of(state)))
             kinds.append(_kind_of(bid))
-            shapes.append([0, 0])
-        idx = palette[bid]
-        shape, meta = _shape_of(bid, dict(state.properties()))
-        if shape:
-            shapes[idx] = [shape, meta]
+            shapes.append([shape, meta])
+        idx = palette[key]
         grid[(x - ox, y - oy, z - oz)] = idx
 
     # encode per column (x,z) as runs along y: [y0, count, paletteIndex]

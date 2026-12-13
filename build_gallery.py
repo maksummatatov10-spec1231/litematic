@@ -24,6 +24,7 @@ from litematic_lib.rocket import build_rocket                # noqa: E402
 from litematic_lib.door2x2 import build_door                 # noqa: E402
 from litematic_lib.airport import build_airport              # noqa: E402
 from litematic_lib.police import build_police                # noqa: E402
+from litematic_lib.coaster import build_coaster              # noqa: E402
 from litematic_lib.render import montage, render_iso         # noqa: E402
 from litematic_lib.voxel import (                            # noqa: E402
     Build, MC_1_20_4, MC_1_21_1, MC_26_1, MC_26_2, MC_26_3,
@@ -31,6 +32,15 @@ from litematic_lib.voxel import (                            # noqa: E402
 from litematic_lib.webexport import export_web               # noqa: E402
 
 STRUCTURES = [
+    {
+        "id": "mega-coaster",
+        "file": "mega_coaster.litematic",
+        "builder": build_coaster,
+        "background": "dusk",
+        "scale": 12,
+        "hero_scale": 22,
+        "crop": None,
+    },
     {
         "id": "regional-airport",
         "file": "regional_airport.litematic",
